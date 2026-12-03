@@ -189,7 +189,7 @@ shape:TypeEvenement a sh:NodeShape;
 shape:TypeEvenement-target sh:select """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX med: <http://data.esante.gouv.fr/ansm/medicament/>
 SELECT $this WHERE {
- $this rdfs:subClassOf med:TypeEvenement
+ $this rdfs:subClassOf+ med:TypeEvenement
 }""" .
 
 shape:TypeProcedure a sh:NodeShape;

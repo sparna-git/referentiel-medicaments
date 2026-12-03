@@ -138,6 +138,8 @@ bindSparnaturalWithItself = function(sparnatural, yasqe, yasr) {
       (error) => {
         console.error("Got an error when executing SPARQL in Sparnatural");
         console.dir(error);
+        // otherwise the button keeps spinning
+        sparnatural.enablePlayBtn();
       }
     );
   });

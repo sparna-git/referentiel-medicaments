@@ -103,6 +103,11 @@
               <input class="form-check-input" type="checkbox" role="switch" id="faceted-switch" autocomplete="off" checked>
               <label class="form-check-label" for="faceted-switch" data-i18n="actions.faceted"></label>
             </div>
+            <!-- test : the SMT endpoint, or a copy of its data in a .rete file queried in the browser -->
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" role="switch" id="local-data-switch" autocomplete="off">
+              <label class="form-check-label" for="local-data-switch">Interroger le fichier local</label>
+            </div>
           </div>
 
           <div class="col-md-6">
@@ -132,6 +137,7 @@
             distinct="true"
             debug="true"
             facetedBrowsing="true"
+            limit="1000"
           >
             <!-- default template of the list items : the label, and a link to open the resource -->
             <script id="default-template" type="text/x-handlebars-template">
@@ -329,6 +335,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.js"></script>
     <!--  defines timeline plugin -->
     <script src='../assets/js/timeline.js'></script>
+
+    <!-- Rete engine for the .rete test switch, same version as the CLI that built the file -->
+    <script src="https://cdn.jsdelivr.net/npm/rete-graph@0.7.9/dist/rete-graph.min.js"></script>
 
     <!-- Sparnatural Javascript -->
     <script type="text/javascript" src="../assets/js/sparnatural.js"></script>
@@ -555,6 +564,13 @@
         }, { once: true });
       }
       sparnatural.setAttribute('facetedBrowsing', this.checked ? 'true' : 'false');
+    });
+
+    // test switch : a .rete endpoint makes Sparnatural query the file in the browser
+    document.getElementById('local-data-switch').addEventListener('change', function() {
+      const source = this.checked ? "../configs/terminologie-ref_interop_med.rete" : "https://smt.esante.gouv.fr/api/sparql";
+      sparnatural.setAttribute('endpoint', source);
+      $('#endpoint').attr('href', source).text(source);
     });
 
     document.getElementById('sparql-toggle').onclick = function() {
